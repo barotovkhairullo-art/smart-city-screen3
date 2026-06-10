@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ГУП «Умный город» — Беларусь / Таджикистан</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #05070a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Rajdhani', 'Orbitron', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ========== КИБЕР-ФОН ========== */
+        .cyber-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .bg-base {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 30% 40%, #0a1020 0%, #020408 100%);
+        }
+
+        .cyber-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 200, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 200, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes gridMove {
+            0% { background-size: 50px 50px; opacity: 0.4; }
+            100% { background-size: 55px 55px; opacity: 0.8; }
+        }
+
+        .hex-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><polygon points="60,8 112,34 112,86 60,112 8,86 8,34" fill="none" stroke="%2300ddff" stroke-width="0.8" opacity="0.5"/><polygon points="60,25 95,42.5 95,77.5 60,95 25,77.5 25,42.5" fill="none" stroke="%23ff00cc" stroke-width="0.5" opacity="0.3"/></svg>');
+            background-repeat: repeat;
+            background-size: 90px 90px;
+            animation: hexRotate 25s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes hexRotate {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(30px, 20px) rotate(360deg); }
+        }
+
+        .data-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #0cf;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #0cf;
+            animation: floatParticle 12s linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translate(0, 0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translate(80px, -200px); opacity: 0; }
+        }
+
+        .lasers-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .laser-beam {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #0cf, #f0f, transparent);
+            animation: laserLeftToRight 4s ease-in-out infinite;
+            filter: blur(1px);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+        }
+
+        .laser-beam:nth-child(1) { top: 25%; width: 60%; left: -10%; animation-duration: 4.5s; }
+        .laser-beam:nth-child(2) { top: 50%; width: 70%; left: -10%; animation-duration: 5s; animation-delay: 1.5s; background: linear-gradient(90deg, transparent, #f0f, #0cf, transparent);}
+        .laser-beam:nth-child(3) { top: 75%; width: 55%; left: -10%; animation-duration: 3.8s; animation-delay: 0.8s; }
+
+        @keyframes laserLeftToRight {
+            0% { transform: translateX(0); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.9; }
+            100% { transform: translateX(130%); opacity: 0; }
+        }
+
+        .pulse-rings {
+            position: absolute;
+            bottom: 10%;
+            right: 5%;
+            width: 200px;
+            height: 200px;
+        }
+
+        .ring {
+            position: absolute;
+            border: 1px solid #0cf;
+            border-radius: 50%;
+            animation: pulseRing 3s ease-out infinite;
+            opacity: 0;
+        }
+
+        .ring:nth-child(1) { width: 100%; height: 100%; animation-delay: 0s; }
+        .ring:nth-child(2) { width: 100%; height: 100%; animation-delay: 1s; }
+        .ring:nth-child(3) { width: 100%; height: 100%; animation-delay: 2s; }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.5); opacity: 0.6; border-color: #0cf; }
+            100% { transform: scale(2.5); opacity: 0; border-color: #f0f; }
+        }
+
+        .digital-noise {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(0deg, 
+                rgba(0, 200, 255, 0.02) 0px, 
+                rgba(255, 0, 200, 0.02) 2px, 
+                transparent 2px, 
+                transparent 5px);
+            animation: noiseShift 0.2s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes noiseShift {
+            0% { transform: translateX(0); opacity: 0.3; }
+            100% { transform: translateX(2px); opacity: 0.6; }
+        }
+
+        /* ========== ОСНОВНОЙ КОНТЕЙНЕР ========== */
+        .main-content {
+            position: relative;
+            z-index: 100;
+            max-width: 1200px;
+            width: 95%;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* ФЛАГИ — ГИБКАЯ ОБЁРТКА (перенос на новую строку если не влезают) */
+        .flags-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .flag {
+            width: auto;
+            height: auto;
+            max-width: 450px;
+            max-height: 280px;
+            min-width: 200px;
+            flex-shrink: 0;
+            border: 2px solid rgba(0, 200, 255, 0.6);
+            box-shadow: 0 0 25px rgba(0, 200, 255, 0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .flag img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        /* ТЕКСТ — УВЕЛИЧЕННЫЙ */
+        .welcome-block {
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(12px);
+            padding: 2rem 2.5rem;
+            border-radius: 2rem;
+            border: 1px solid rgba(0, 200, 255, 0.4);
+        }
+
+        .welcome-text {
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #E0FFFC, #7DF9FF, #4AE0F0, #2BC0E4);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-align: center;
+            transition: opacity 0.55s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.5s ease;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .welcome-text.fade-out {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        .welcome-text.fade-in {
+            animation: fadeInUp 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* АДАПТАЦИЯ ПОД РАЗНЫЕ ЭКРАНЫ */
+        @media (max-width: 900px) {
+            .flags-container {
+                gap: 2rem;
+            }
+            .flag {
+                max-width: 280px;
+                max-height: 180px;
+                min-width: 160px;
+            }
+            .welcome-text {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .flags-container {
+                gap: 1.5rem;
+            }
+            .flag {
+                max-width: 200px;
+                max-height: 130px;
+                min-width: 130px;
+            }
+            .welcome-text {
+                font-size: 1.5rem;
+            }
+            .welcome-block {
+                padding: 1rem 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .flags-container {
+                gap: 1rem;
+            }
+            .flag {
+                max-width: 150px;
+                max-height: 100px;
+                min-width: 100px;
+            }
+            .welcome-text {
+                font-size: 1.2rem;
+            }
+        }
+
+        .main-content {
+            animation: fadeUp 1s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cyber-bg">
+        <div class="bg-base"></div>
+        <div class="cyber-grid"></div>
+        <div class="hex-particles"></div>
+        
+        <div class="data-particles" id="particlesContainer"></div>
+        
+        <div class="lasers-layer">
+            <div class="laser-beam"></div>
+            <div class="laser-beam"></div>
+            <div class="laser-beam"></div>
+        </div>
+        
+        <div class="pulse-rings">
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+        </div>
+        
+        <div class="digital-noise"></div>
+    </div>
+
+    <div class="main-content">
+        <!-- ФЛАГИ: flex-wrap позволяет переносить на новую строку -->
+        <div class="flags-container">
+            <div class="flag" data-lang="be">
+                <img src="1.png" alt="Флаг Беларуси">
+            </div>
+            <div class="flag" data-lang="ru">
+                <img src="2.png" alt="Флаг Таджикистана">
+            </div>
+        </div>
+        
+        <div class="welcome-block">
+            <div id="dynamicWelcome" class="welcome-text fade-in">Добро пожаловать в ГУП «Умный город»</div>
+        </div>
+    </div>
+
+    <script>
+        // ЛЕТАЮЩИЕ ЧАСТИЦЫ
+        const particlesContainer = document.getElementById('particlesContainer');
+        for (let i = 0; i < 120; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 12 + 's';
+            particle.style.animationDuration = (Math.random() * 15 + 8) + 's';
+            particle.style.width = (Math.random() * 4 + 1) + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.background = Math.random() > 0.7 ? '#f0f' : '#0cf';
+            particlesContainer.appendChild(particle);
+        }
+
+        // ПЕРЕКЛЮЧЕНИЕ ЯЗЫКОВ
+        const messages = [
+            { lang: "ru", text: "Добро пожаловать в ГУП «Умный город»" },
+            { lang: "be", text: "Сардэчна запрашаем у ДУП «Разумны горад»" }
+        ];
+        
+        let currentIndex = 0;
+        const welcomeElement = document.getElementById('dynamicWelcome');
+        
+        function switchWelcomeText(newLang) {
+            if (!welcomeElement) return;
+            const newMessage = messages.find(m => m.lang === newLang);
+            if (!newMessage) return;
+            if (messages[currentIndex].lang === newLang) return;
+            
+            welcomeElement.classList.remove('fade-in');
+            welcomeElement.classList.add('fade-out');
+            
+            setTimeout(() => {
+                const newIndex = messages.findIndex(m => m.lang === newLang);
+                if (newIndex !== -1) currentIndex = newIndex;
+                welcomeElement.textContent = newMessage.text;
+                welcomeElement.classList.remove('fade-out');
+                welcomeElement.classList.add('fade-in');
+            }, 550);
+        }
+        
+        // АВТОМАТИЧЕСКОЕ ПЕРЕКЛЮЧЕНИЕ КАЖДЫЕ 5 СЕКУНД
+        let intervalId = setInterval(() => {
+            const newLang = messages[(currentIndex + 1) % messages.length].lang;
+            switchWelcomeText(newLang);
+        }, 5000);
+        
+        // КЛИК ПО ФЛАГУ — ПЕРЕКЛЮЧАЕТ ТЕКСТ
+        const flags = document.querySelectorAll('.flag');
+        flags.forEach(flag => {
+            flag.addEventListener('click', () => {
+                const lang = flag.dataset.lang;
+                switchWelcomeText(lang);
+                clearInterval(intervalId);
+                intervalId = setInterval(() => {
+                    const newLang = messages[(currentIndex + 1) % messages.length].lang;
+                    switchWelcomeText(newLang);
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
